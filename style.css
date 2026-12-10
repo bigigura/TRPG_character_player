@@ -1,0 +1,224 @@
+/* inport font */
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@300&display=swap');
+
+*,
+*::before,
+*::after {
+    font-family: "M PLUS 1p", monospace;
+}
+
+/* body settings */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1B1B1B;
+    height: 750px;
+    width: 100vw;
+    font-family: "M PLUS 1p", monospace;
+}
+
+button {
+    position: absolute;
+    background: transparent;
+    border: none;
+    color: #F6F7F8;
+    cursor: pointer;
+    border-bottom: 1px solid #f6f7f8;
+}
+
+select,
+::picker(select) {
+    appearance: base-select;
+    border: none;
+    border-radius: 0;
+    background-color: #000000;
+    color: #F6F7F8;
+}
+
+/* text */
+.text {
+    position: absolute;
+    background: transparent;
+    color: #F6F7F8;
+    border: none;
+    outline: none;
+    padding: 4px 0;
+    font-size: 18px;
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.left {
+    text-align: left;
+    transform: translate(0, -50%);
+}
+
+.gray {
+    color: #C0C0C0;
+}
+
+.mini {
+    font-size: 15px;
+}
+
+.big {
+    font-size: 20px;
+}
+
+.with_bottom_border {
+    border-bottom: 1px solid #f6f7f8;
+}
+
+textarea {
+    position: absolute;
+    background: transparent;
+    color: #F6F7F8;
+    border: none;
+    outline: none;
+    border-bottom: 1px solid #f6f7f8;
+    border-top: 1px solid #f6f7f8;
+    resize: none;
+}
+
+/* image settings */
+.image-picker-zone {
+    width: 320px;
+    height: 320px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    background-color: #16160E;
+}
+
+.preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.imageInput {
+    display: none;
+}
+
+/* select */
+.select {
+    padding: 2px 4px;
+    top: 0;
+    box-sizing: border-box;
+    margin: 0;
+    height: 24px;
+    line-height: 24px;
+}
+
+/* line */
+.line {
+    position: absolute;
+    background-color: #F6F7F8;
+}
+
+/* record */
+.record-container {
+    position: absolute;
+    left: 880px;
+    top: 20px;
+    width: 400px;
+    height: 680px;
+    color: #F6F7F8;
+    box-sizing: border-box;
+}
+
+.record-title {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.record-scroll {
+    height: 620px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-top: 1px solid #F6F7F8;
+    border-bottom: 1px solid #F6F7F8;
+}
+
+.record-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: center;
+}
+
+.record-table th,
+.record-table td {
+    padding: 4px;
+    border-bottom: 1px solid #F6F7F8;
+}
+
+.record-table th {
+    position: sticky;
+    top: 0;
+    background: transparent;
+    z-index: 1;
+}
+
+.record-clear {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font-size: 11px;
+}
+
+.json-loader {
+    position: absolute;
+    left: 160px;
+    top: 610px;
+}
+
+.json-loader button {
+    position: static;
+    font-size: 13px;
+}
+
+#jsonFileInput {
+    display: none;
+}
+
+.skill-container {
+    position: absolute;
+    left: 160px;
+    top: 650px;
+    width: 700px;
+    color: #F6F7F8;
+}
+
+.skill-title {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.skill-name-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 13px;
+}
+
+.skill-name-item {
+    border-bottom: 1px solid #777;
+    padding: 2px 4px;
+}
+
+
+.skill-name-select {
+    width: 320px;
+    max-width: 100%;
+    padding: 5px 8px;
+    background-color: #000000;
+    color: #F6F7F8;
+    border: 1px solid #777777;
+    font-size: 13px;
+    box-sizing: border-box;
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>キャラシダイスロール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- image system -->
+    <label class="image-picker-zone"><img class="preview" alt="プレビュー画像"></label>
+    <input type="file" class="imageInput" accept="image/*">
+
+    <!-- image text -->
+    <input type="text" id="characterName" class="text big with_bottom_border"
+        style="left: 160px; top: 370px; width: 300px;" placeholder="キャラ名">
+    <input type="text" id="characterFurigana" class="text gray mini" style="left: 160px; top: 340px;"
+        placeholder="ふりがな">
+
+    <!-- dice -->
+    <label class="text left" style="left: 350px; top: 350px;">ダイスロール</label>
+    <label class="text left mini" style="left: 360px; top: 380px;">技能・能力値</label>
+    <select class="text left mini with_bottom_border select" id="skillDiceSelect"
+        style="left: 360px; top: 400px; width: 210px;">
+        <option value=""></option>
+    </select>
+    <input type="text" id="skillNerfInput" class="text left mini with_bottom_border"
+        style="left: 360px; top: 430px; width: 100px;" placeholder="ナーフ分">
+    <button id="skilldice" style="left: 360px; top: 450px;" data-record-type="技能判定">ダイスを振る</button>
+
+    <label class="text left mini" style="left: 360px; top: 510px;">SANチェック</label>
+    <input type="text" class="text left mini with_bottom_border" style="left: 360px; top: 530px; width: 50px;"
+        placeholder="成功">
+    <input type="text" class="text left mini with_bottom_border" style="left: 430px; top: 530px; width: 50px;"
+        placeholder="失敗">
+    <button id="SANdice" style="left: 360px; top: 550px;" data-record-type="SANチェック">ダイスを振る</button>
+
+    <label class="text left mini" style="left: 360px; top: 600px;">その他</label>
+
+    <input type="text" id="otherSuccessValue" class="text left mini with_bottom_border"
+        style="left: 360px; top: 625px; width: 60px;" placeholder="成功値">
+    <input type="text" id="otherMemo" class="text left mini with_bottom_border"
+        style="left: 440px; top: 625px; width: 150px;" placeholder="メモ">
+
+    <button id="otherDice" style="left: 360px; top: 645px;">ダイスを振る</button>
+
+    <label class="text left" style="left: 630px; top: 350px;">増加・減少</label>
+    <label class="text left mini" style="left: 630px; top: 380px;">対象</label>
+    <select class="text left mini with_bottom_border select" id="skillNameSelect"
+        style="left: 630px; top: 400px; width: 210px;">
+        <option value=""></option>
+    </select>
+    <input type="text" class="text left mini with_bottom_border" style="left: 630px; top: 430px; width: 100px;"
+        placeholder="値">
+    <button id="growthIncreaseButton" style="left: 630px; top: 450px;">
+        増加
+    </button>
+
+    <button id="growthDecreaseButton" style="left: 680px; top: 450px;">
+        減少
+    </button>
+
+    <!-- status -->
+    <label class="text" style="left: 400px; top: 55px;">STR</label>
+    <input type="number" id="statSTR" class="text big with_bottom_border" readonly
+        style="left: 400px; top: 80px; width: 65px;">
+
+    <label class="text" style="left: 500px; top: 55px;">CON</label>
+    <input type="number" id="statCON" class="text big with_bottom_border" readonly
+        style="left: 500px; top: 80px; width: 65px;">
+
+    <label class="text" style="left: 600px; top: 55px;">POW</label>
+    <input type="number" id="statPOW" class="text big with_bottom_border" readonly
+        style="left: 600px; top: 80px; width: 65px;">
+
+    <label class="text" style="left: 700px; top: 55px;">DEX</label>
+    <input type="number" id="statDEX" class="text big with_bottom_border" readonly
+        style="left: 700px; top: 80px; width: 65px;">
+
+    <label class="text" style="left: 500px; top: 125px;">APP</label>
+    <input type="number" id="statAPP" class="text big with_bottom_border" readonly
+        style="left: 500px; top: 150px; width: 65px;">
+
+    <label class="text" style="left: 600px; top: 125px;">SIZ</label>
+    <input type="number" id="statSIZ" class="text big with_bottom_border" readonly
+        style="left: 600px; top: 150px; width: 65px;">
+
+    <label class="text" style="left: 700px; top: 125px;">INT</label>
+    <input type="number" id="statINT" class="text big with_bottom_border" readonly
+        style="left: 700px; top: 150px; width: 65px;">
+
+    <label class="text" style="left: 800px; top: 125px;">EDU</label>
+    <input type="number" id="statEDU" class="text big with_bottom_border" readonly
+        style="left: 800px; top: 150px; width: 65px;">
+
+    <span class="text left mini" style="left: 400px; top: 215px;">幸運 <input type="text"
+            class="text big with_bottom_border" id="luck" readonly
+            style="display: block; width: 70px; margin-top: 10px;"></span>
+    <span class="text left mini" style="left: 500px; top: 215px;">HP <input type="text"
+            class="text big with_bottom_border" id="hp" readonly
+            style="display: block; width: 70px; margin-top: 10px;"></span>
+    <span class="text left mini" style="left: 600px; top: 215px;">MP <input type="text"
+            class="text big with_bottom_border" id="mp" readonly
+            style="display: block; width: 70px; margin-top: 10px;"></span>
+    <span class="text left mini" style="left: 700px; top: 215px;">SAN <input type="text"
+            class="text big with_bottom_border" id="san" readonly
+            style="display: block; width: 70px; margin-top: 10px;"></span>
+    <span class="text left mini" style="left: 800px; top: 215px;">不定 <input type="text"
+            class="text big with_bottom_border" id="indefinite" readonly
+            style="display: block; width: 70px; margin-top: 10px;"></span>
+
+    <!-- memo -->
+    <textarea class="test left" name="message" placeholder="memo"
+        style="left: 10px; top: 550px; width: 300px; height: 300px;"></textarea>
+
+    <div class="json-loader" style="position: absolute; left: 10px; top: 710px;">
+        <button type="button" id="loadJsonButton">JSON読み込み</button>
+        <button type="button" id="saveJsonButton">JSON保存</button>
+        <button type="button" id="saveRecordsButton">ログ保存</button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json">
+    </div>
+
+    <div class="record-container">
+        <div class="record-title">行動記録</div>
+        <div class="record-scroll">
+            <table class="record-table">
+                <tbody id="recordList"></tbody>
+            </table>
+        </div>
+        <button id="clearRecords" class="record-clear">全削除</button>
+    </div>
+
+    <!-- lines -->
+    <label class="line" style="left: 330px; top: 10px; width: 1px; height: 690px;"></label>
+    <label class="line" style="left: 860px; top: 10px; width: 1px; height: 690px;"></label>
+    <label class="line" style="left: 10px; top: 710px; width: 1275px; height: 1px;"></label>
+
+    <script src="system.js"></script>
+</body>
